@@ -13,6 +13,10 @@
     "map_ll": "26.042610,52.125873"
   },
 
+  "photo_credits": [
+    {"what": "Фото на главной странице", "file": "hero", "author": "Biswarup Ganguly", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/deed.ru", "source": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Grinding_Sparks_-_Kolkata_2011-11-26_7427.JPG"}
+  ],
+
   "categories": [
     {"slug": "perforatory", "name": "Перфораторы", "icon": "perforator", "color": "#00A1AE", "desc": "SDS-plus и SDS-max для сверления и долбления бетона, кирпича и камня."},
     {"slug": "otboynye-molotki", "name": "Отбойные молотки", "icon": "breaker", "color": "#005691", "desc": "Демонтаж стяжки, плитки, бетонных конструкций. От 18 до 30 Дж."},

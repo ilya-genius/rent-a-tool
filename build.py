@@ -74,6 +74,8 @@ for c in CATS:
     c["min_price"] = min((t["price"] for t in items), default=0)
     c["photo"] = photo(f"cat-{c['slug']}") or next((t["photo"] for t in items if t["photo"]), None)
 HERO = photo("hero", 1800)
+# авторы чужих фото (лицензии CC требуют их указывать); показываем только для фото, которые реально есть
+CREDITS = [c for c in DATA.get("photo_credits", []) if any((SRC_PHOTOS / f"{c['file']}{x}").exists() for x in EXTS)]
 
 
 def plural(n, one, few, many):
@@ -181,7 +183,7 @@ def layout(*, title, desc, path, body, ld=None, active=None):
       <div>{''.join(f'<a href="/catalog/{c["slug"]}.html">{e(c["name"])}</a>' for c in CATS)}</div>
     </div>
   </div>
-  <div class="wrap ftr-bot">© {date.today().year} {e(S['brand'])}, {e(S['city'])}. Цены указаны за сутки аренды.</div>
+  <div class="wrap ftr-bot"><span>© {date.today().year} {e(S['brand'])}, {e(S['city'])}. Цены указаны за сутки аренды.</span>{'<a href="/foto.html">Источники фото</a>' if CREDITS else ""}</div>
 </footer>
 
 <div class="mbar">
@@ -286,18 +288,20 @@ def page_index():
     body = f"""
 <section class="hero{' hero-has-photo' if HERO else ''}">
   {hero_img}
-  <div class="wrap hero-in">
-    <h1>Аренда строительного инструмента в&nbsp;{e(S['city'])}е</h1>
-    <p>Перфораторы, отбойные молотки, болгарки, виброплиты, генераторы, леса — всего {len(TOOLS)} позиций на складе. Выдаём по паспорту, цены от {rub(min_price)} в сутки.</p>
-    <div class="hero-btns">
-      <a class="btn btn-y" href="/catalog/">Смотреть каталог</a>
-      <a class="btn btn-line" href="tel:{S['phone_raw']}">{icon('phone')}{e(S['phone'])}</a>
+  <div class="wrap">
+    <div class="hero-in">
+      <h1>Аренда строительного инструмента в&nbsp;{e(S['city'])}е</h1>
+      <p>Перфораторы, отбойные молотки, болгарки, виброплиты, генераторы, леса — всего {len(TOOLS)} позиций на складе. Выдаём по паспорту, цены от {rub(min_price)} в сутки.</p>
+      <div class="hero-btns">
+        <a class="btn btn-y" href="/catalog/">Смотреть каталог</a>
+        <a class="btn btn-line" href="tel:{S['phone_raw']}">{icon('phone')}{e(S['phone'])}</a>
+      </div>
+      <ul class="hero-facts">
+        <li>{icon('check')}Инструмент проверяем перед каждой выдачей</li>
+        <li>{icon('check')}Выдаём по паспорту за 5 минут</li>
+        <li>{icon('check')}Работаем ежедневно с 8:00 до 20:00</li>
+      </ul>
     </div>
-    <ul class="hero-facts">
-      <li>{icon('check')}Инструмент проверяем перед каждой выдачей</li>
-      <li>{icon('check')}Выдаём по паспорту за 5 минут</li>
-      <li>{icon('check')}Работаем ежедневно с 8:00 до 20:00</li>
-    </ul>
   </div>
 </section>
 
@@ -414,6 +418,16 @@ def page_tool(t):
         path=f"/tool/{t['slug']}.html", body=body, ld=[ld, cr_ld], active=c["slug"])
 
 
+def page_credits():
+    rows = "".join(
+        f'<li><b>{e(c["what"])}</b><br>Автор: {e(c["author"])} · '
+        f'<a href="{e(c["url"])}" target="_blank" rel="noopener">{e(c["source"])}</a> · '
+        f'лицензия <a href="{e(c["license_url"])}" target="_blank" rel="noopener">{e(c["license"])}</a></li>'
+        for c in CREDITS)
+    body = f"""<div class="wrap page credits"><h1>Источники фото</h1><p class="lead">Часть фотографий на сайте взята из открытых источников и используется по свободным лицензиям.</p><ul>{rows}</ul></div>"""
+    return layout(title="Источники фото", desc="Авторы и лицензии фотографий на сайте", path="/foto.html", body=body)
+
+
 def page_404():
     body = f"""<div class="wrap page nf"><h1>Страница не найдена</h1><p class="lead">Возможно, инструмент убрали из каталога. Посмотрите, что есть сейчас:</p><a class="btn btn-y" href="/catalog/">Открыть каталог</a></div>"""
     return layout(title="Страница не найдена", desc="Страница не найдена", path="/404.html", body=body)
@@ -458,6 +472,10 @@ def main():
     for t in TOOLS:
         write(f"tool/{t['slug']}.html", page_tool(t))
     write("404.html", page_404())
+    if CREDITS:
+        write("foto.html", page_credits())
+    else:
+        (OUT / "foto.html").unlink(missing_ok=True)
     write("sitemap.xml", sitemap())
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {S['domain']}/sitemap.xml\n")
     SRC_PHOTOS.mkdir(exist_ok=True)
