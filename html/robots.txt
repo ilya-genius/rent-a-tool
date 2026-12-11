@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rent-a-tool.by/sitemap.xml

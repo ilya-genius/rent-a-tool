@@ -1,0 +1,81 @@
+Положите фото в эту папку с такими именами (расширение любое: jpg, png, webp).
+Отмечено [есть] — фото уже найдено.
+
+[    ] hero  — большое фото для главной (широкое, например человек с инструментом на объекте)
+
+── Перфораторы
+[    ] cat-perforatory  — фото категории (необязательно)
+[есть] perforator-makita-hr2470  — Перфоратор Makita HR2470
+[    ] perforator-bosch-gbh-2-28-f  — Перфоратор Bosch GBH 2-28 F
+[    ] perforator-makita-hr4013c  — Перфоратор Makita HR4013C SDS-max
+[    ] perforator-hilti-te-30-a36  — Аккумуляторный перфоратор Hilti TE 30-A36
+
+── Отбойные молотки
+[    ] cat-otboynye-molotki  — фото категории (необязательно)
+[    ] otboynyy-molotok-makita-hm1307c  — Отбойный молоток Makita HM1307C
+[    ] otboynyy-molotok-bosch-gsh-11-vc  — Отбойный молоток Bosch GSH 11 VC
+[    ] otboynyy-molotok-makita-hm1213c  — Отбойный молоток Makita HM1213C
+
+── Болгарки и штроборезы
+[    ] cat-bolgarki  — фото категории (необязательно)
+[    ] bolgarka-makita-ga5030  — Болгарка Makita GA5030 125 мм
+[    ] bolgarka-bosch-gws-22-230  — Болгарка Bosch GWS 22-230 230 мм
+[    ] bolgarka-dewalt-dcg405  — Аккумуляторная болгарка DeWalt DCG405
+[    ] shtroborez-bosch-gnf-35-ca  — Штроборез Bosch GNF 35 CA
+
+── Пилы и бензорезы
+[    ] cat-pily  — фото категории (необязательно)
+[    ] cirkulyarnaya-pila-makita-5008mg  — Циркулярная пила Makita 5008MG
+[    ] tortsovochnaya-pila-makita-ls1040  — Торцовочная пила Makita LS1040
+[    ] sabelnaya-pila-bosch-gsa-1300-pce  — Сабельная пила Bosch GSA 1300 PCE
+[    ] benzorez-husqvarna-k770  — Бензорез Husqvarna K 770
+
+── Плиткорезы
+[    ] cat-plitkorezy  — фото категории (необязательно)
+[    ] plitkorez-dewalt-d24000  — Плиткорез DeWalt D24000
+[    ] plitkorez-metabo-tc-250  — Плиткорез Metabo TE 24-250
+
+── Бетономешалки
+[    ] cat-betonomeshalki  — фото категории (необязательно)
+[    ] betonomeshalka-belmash-bm-160  — Бетономешалка Belmash BM-160
+[    ] betonomeshalka-zitrek-z200  — Бетономешалка Zitrek Z200
+
+── Виброплиты
+[    ] cat-vibroplity  — фото категории (необязательно)
+[    ] vibroplita-masalta-ms60  — Виброплита Masalta MS60
+[    ] vibroplita-weber-cf2  — Виброплита Weber CF 2
+[    ] vibrotrambovka-masalta-mr68h  — Вибротрамбовка Masalta MR68H
+
+── Генераторы
+[    ] cat-generatory  — фото категории (необязательно)
+[    ] generator-huter-dy6500l  — Генератор Huter DY6500L 5 кВт
+[    ] generator-fubag-bs-3300  — Генератор Fubag BS 3300 3 кВт
+[    ] generator-huter-dy8000lx-3  — Генератор Huter DY8000LX-3 трёхфазный
+
+── Тепловые пушки
+[    ] cat-teplovye-pushki  — фото категории (необязательно)
+[    ] teplovaya-pushka-ballu-bhg-20  — Газовая тепловая пушка Ballu BHG-20
+[    ] teplovaya-pushka-resanta-tepk-5000  — Электрическая пушка Ресанта ТЭПК-5000К
+[    ] teplovaya-pushka-master-b70  — Дизельная пушка Master B 70 CED
+
+── Сварочное
+[    ] cat-svarka  — фото категории (необязательно)
+[    ] svarochnyy-apparat-resanta-sai-220  — Сварочный инвертор Ресанта САИ-220
+[    ] svarochnyy-apparat-fubag-ir-220  — Сварочный инвертор Fubag IR 220
+
+── Нивелиры
+[    ] cat-niveliry  — фото категории (необязательно)
+[    ] lazernyy-uroven-bosch-gll-3-80  — Лазерный уровень Bosch GLL 3-80
+[    ] lazernyy-uroven-ada-cube-3-360  — Лазерный уровень ADA Cube 3-360
+[    ] rotacionnyy-nivelir-bosch-grl-300-hv  — Ротационный нивелир Bosch GRL 300 HV
+
+── Строительные пылесосы
+[    ] cat-pylesosy  — фото категории (необязательно)
+[    ] pylesos-karcher-wd-6  — Строительный пылесос Karcher WD 6 P
+[    ] pylesos-makita-vc2512l  — Пылесос Makita VC2512L класса L
+
+── Леса, вышки, лестницы
+[    ] cat-lesa-vyshki  — фото категории (необязательно)
+[    ] vyshka-tura-vsp-250  — Вышка-тура ВСП-250, до 6 м
+[    ] lesa-ramnye-30-m2  — Леса рамные, комплект 30 м²
+[    ] lestnitsa-krause-3x12  — Лестница трёхсекционная Krause 3×12
